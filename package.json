@@ -1,0 +1,32 @@
+{
+  "name": "agent-memory-portability-kit",
+  "version": "0.1.0",
+  "description": "A tiny portable memory format for agents: JSONL plus markdown plus MCP examples.",
+  "type": "module",
+  "bin": {
+    "agent-memory-kit": "./bin/agent-memory-kit.js"
+  },
+  "scripts": {
+    "validate": "node ./bin/agent-memory-kit.js validate examples/memories.jsonl",
+    "summary": "node ./bin/agent-memory-kit.js summary examples/memories.jsonl",
+    "check": "node scripts/check.js"
+  },
+  "keywords": [
+    "mcp",
+    "memory",
+    "agent-memory",
+    "claude",
+    "cursor",
+    "open-webui",
+    "jsonl"
+  ],
+  "homepage": "https://www.tken.shop/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vivian254338489/agent-memory-portability-kit.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

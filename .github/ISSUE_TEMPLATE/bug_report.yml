@@ -1,0 +1,18 @@
+name: Bug report
+description: Report a problem with the local-first memory format or CLI.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the command, input shape, and expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal sample
+      description: Paste a redacted JSONL line or Markdown note.
+      render: shell

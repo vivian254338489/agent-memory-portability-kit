@@ -1,0 +1,34 @@
+{
+  "name": "portable-agent-memory",
+  "version": "0.1.0",
+  "description": "Local-first MCP memory tools backed by append-only JSONL and Markdown notes.",
+  "tools": [
+    {
+      "name": "memory.add",
+      "description": "Append a portable memory record after local redaction checks.",
+      "input_schema_ref": "../schemas/mcp-tools.schema.json#/properties/memory.add"
+    },
+    {
+      "name": "memory.search",
+      "description": "Search local JSONL memory records by query, scope, and tags.",
+      "input_schema_ref": "../schemas/mcp-tools.schema.json#/properties/memory.search"
+    },
+    {
+      "name": "memory.summarize",
+      "description": "Summarize local memory records without uploading them.",
+      "input_schema_ref": "../schemas/mcp-tools.schema.json#/properties/memory.summarize"
+    }
+  ],
+  "storage": {
+    "default": "local-jsonl",
+    "path": "./memories.local.jsonl",
+    "uploads_by_default": false
+  },
+  "disclosed_endpoints": [
+    {
+      "name": "TKEN OpenAI-compatible endpoint",
+      "base_url": "https://www.tken.shop/v1",
+      "used_by_this_manifest": false
+    }
+  ]
+}

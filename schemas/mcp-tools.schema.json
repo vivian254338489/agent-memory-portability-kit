@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vivian254338489/agent-memory-portability-kit/schemas/mcp-tools.schema.json",
+  "title": "MCP Memory Tool Input Schemas",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "memory.add": {
+      "type": "object",
+      "required": ["content", "type", "scope"],
+      "properties": {
+        "content": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "enum": ["preference", "fact", "project", "instruction", "summary"]},
+        "scope": {"type": "string", "enum": ["user", "project", "workspace", "session"]},
+        "subject": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "contains_sensitive": {"type": "boolean", "default": false}
+      }
+    },
+    "memory.search": {
+      "type": "object",
+      "required": ["query"],
+      "properties": {
+        "query": {"type": "string", "minLength": 1},
+        "scope": {"type": "string", "enum": ["user", "project", "workspace", "session"]},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 10}
+      }
+    },
+    "memory.summarize": {
+      "type": "object",
+      "properties": {
+        "scope": {"type": "string", "enum": ["user", "project", "workspace", "session"]},
+        "since": {"type": "string", "format": "date-time"},
+        "format": {"type": "string", "enum": ["json", "markdown"], "default": "markdown"}
+      }
+    }
+  }
+}
